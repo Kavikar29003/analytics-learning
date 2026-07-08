@@ -2,6 +2,9 @@
 
 **Status:** 🟡 In Progress — SQL Apprenticeship & Analytics Portfolio
 
+**Status:** 🟢 Phase 1 data live in PostgreSQL (staging + core schema). SQL learning underway.
+
+
 This repository documents my journey to becoming a Data Analyst/Data Scientist through an apprenticeship-style learning approach. Rather than completing isolated tutorials, every project is built around a single fictional company—**Meridian Commerce**—so that each new skill builds upon previous work.
 
 ---
@@ -21,7 +24,74 @@ As the company's Data Analyst, every SQL query, dashboard, Python notebook, and 
 
 ---
 
+<<<<<<< HEAD
 # Repository Structure
+=======
+## 2. Data Warehouse — Build Log
+
+The schema grows one migration at a time, matching what the current module
+actually needs — the same way a real company's warehouse evolves.
+
+| Migration | Tables added | Module | Status |
+|---|---|---|---|
+| `000_staging_tables.sql` | *_raw versions of all Phase 1 tables (unconstrained) | Foundations | Live |
+| `001_core_tables.sql` | customers, sellers, products, orders, order_items | Foundations | Live |
+| `002_...` | deliveries | Operations module | Planned |
+| `003_...` | marketing_campaigns | Marketing module | Planned |
+| `004_...` | returns | Returns/Refunds module | Planned |
+| `005_...` | payments | Finance module | Planned |
+| `006_...` | customer_support_tickets | CS/Retention module | Planned |
+| `007_...` | website_events | Funnel/Product Analytics module | Planned |
+| `008_...` | ab_tests | Experimentation module | Planned |
+| `009_...` | inventory, warehouses | Ops/Supply Chain module | Planned |
+
+### Phase 1 schema (current)
+
+```
+customers ──< orders ──< order_items >── products ──> sellers
+```
+
+Full Mermaid ER diagram will replace this once we have 3+ migrations — worth
+doing once there's enough structure for it to be informative rather than
+just five boxes.
+
+Each table's business owner, purpose, and known data-quality issues are
+documented directly as comments in its migration file — see
+`sql/schema/001_core_tables.sql`.
+
+---
+
+## 3. KPIs Tracked (living list — grows with the schema)
+
+| KPI | Definition | Table(s) needed |
+|---|---|---|
+| GMV | Gross value of all orders before returns/cancellations | orders, order_items |
+| Net Revenue | GMV minus cancelled/refunded value | orders, order_items |
+| AOV | Average Order Value | orders, order_items |
+| Order Conversion Rate | needs website_events — Module 007 | — |
+| Repeat Purchase Rate | needs 2+ orders per customer over time | orders |
+| Delivery SLA % | needs deliveries — Module 002 | — |
+| Seller Churn Rate | needs subscription history over time | sellers |
+| Marketing ROI | needs marketing_campaigns — Module 003 | — |
+
+---
+
+## 4. SQL Analysis
+Populated as each project is completed — see `/projects/project01/` for work in progress.
+
+## 5. Dashboards
+Added once we reach the Power BI / Tableau modules.
+
+## 6. Insights & Recommendations
+Added per-project, then rolled up here as an executive summary once Phase 1 is complete.
+
+## 7. Limitations & Future Improvements
+Tracked continuously — see the "Limitations" section of each project.
+
+---
+
+## Repo structure
+>>>>>>> fdf22f8 (feat: generate Phase 1 dataset and load into PostgreSQL)
 
 ```
 analytics-learning/
