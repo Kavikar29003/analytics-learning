@@ -1,0 +1,22 @@
+# Generated datasets — these are reproducible from python/generator/, and
+# GitHub repos should never carry large regeneratable CSVs. If a hiring
+# manager wants to see the data shape, they can regenerate it in 2 minutes
+# by running the generator — that's a stronger signal than a stale CSV dump.
+datasets/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment / secrets (habit worth building now, even with no secrets yet)
+.env
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
